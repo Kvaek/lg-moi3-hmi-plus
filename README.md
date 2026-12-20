@@ -46,7 +46,7 @@ Eight custom tile groups provide a choice of instrument pages across a desktop w
 
 | Group | Included pages |
 | --- | --- |
-| Performance | Boost pressure, G-meter, Power, Brake pressure, Accelerator position, Relative boost, Engine power, Absolute boost, Tachometer and Shift light. The Tachometer has a 6,500 RPM redline; Shift light adds a progressive RPM bar, an adjustable yellow warning and a blinking red shift cue. |
+| Performance | Boost pressure, G-meter, Power, Brake pressure, Accelerator position, Relative boost, Engine power, Absolute boost, Tachometer and Shift light. The Tachometer has an oil-temperature-dependent red band from 3,000 to 6,500 RPM. Shift light adds a progressive RPM bar, an adjustable yellow warning and a blinking red shift cue. |
 | Temperatures | Gearbox oil, coolant and engine oil gauges, plus a combined overview. |
 | Tyres | Measured pressures, recommended targets, available wheel temperatures and tyre-pressure warnings around a car graphic. |
 | Electrical | Battery voltage, HV battery state of charge and Electric energy. |

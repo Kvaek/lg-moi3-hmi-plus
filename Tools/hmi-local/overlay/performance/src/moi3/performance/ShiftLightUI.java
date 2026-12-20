@@ -11,7 +11,7 @@ import de.vw.mib.widgets.ui.AbstractWidgetUI;
 /** Horizontal segmented bar. The RPM variant also paints a redline marker. */
 final class ShiftLightUI extends AbstractWidgetUI {
     private static final int SEGMENTS=32;
-    private static final int REDLINE_SEGMENT=VehicleReadings.RPM_REDLINE*SEGMENTS/VehicleReadings.RPM_MAX;
+    private int redlineSegment=filledSegments(VehicleReadings.RPM_REDLINE);
     private static final int CHARCOAL=0xFF353B43;
     private static final int IVORY=0xFFFFFBEA;
     private static final int REDLINE=0xFFFF443A;
@@ -45,6 +45,10 @@ final class ShiftLightUI extends AbstractWidgetUI {
 
     static int filledSegments(double rpm){
         return filledFraction(rpm/VehicleReadings.RPM_MAX);
+    }
+
+    void setRedline(int rpm){
+        redlineSegment=Math.min(SEGMENTS-1,filledSegments(rpm));
     }
 
     boolean update(double rpm,boolean warning,int accent){
@@ -84,9 +88,10 @@ final class ShiftLightUI extends AbstractWidgetUI {
             }
             if(showRedline){
                 int markerColor=warning?WARNING_REDLINE:REDLINE;
-                if(redline==null)redline=mesh(graphics,SEGMENTS-REDLINE_SEGMENT);
-                if(redline.argb!=markerColor){
-                    redline.upload(segments(REDLINE_SEGMENT,SEGMENTS-REDLINE_SEGMENT,3f,markerColor),0);
+                // Reserve the entire bar once so the band can grow again when the oil cools.
+                if(redline==null)redline=mesh(graphics,SEGMENTS);
+                if(redline.argb!=markerColor||redline.angle!=redlineSegment){
+                    redline.upload(segments(redlineSegment,SEGMENTS-redlineSegment,3f,markerColor),redlineSegment);
                 }
                 redline.draw(graphics,0,0,alpha);
             }

@@ -82,8 +82,10 @@ Eight custom tile groups offer instruments, vehicle information and audio visual
 | Relative boost | The engine service’s relative charging-air-pressure indication, in percent. **Not available on all cars.** |
 | Engine power | The engine service’s output-power indication, in kW. **Not available on all cars.** |
 | Absolute boost | Absolute charging-air pressure reported by the engine service, in the selected factory pressure unit. **Not available on all cars.** |
-| Tachometer | An engine-speed gauge with a numerical RPM reading and a 6,500 RPM redline. |
+| Tachometer | A numerical RPM reading and a red band that follows engine oil temperature. |
 | Shift light | A progressive RPM bar with adjustable yellow warning and blinking red shift cue. |
+
+**Dynamic redline** moves the tachometer’s red band from 3,000 RPM at 40°C (104°F) or below through 4,750 RPM at 60°C (140°F) to the usual 6,500 RPM at 80°C (176°F). The Shift light marker follows in 250 RPM segments. Missing or stale oil readings restore the normal display. This is a visual guide only. The engine limiter and your yellow and red shift cues stay unchanged.
 
 #### Shift light
 
