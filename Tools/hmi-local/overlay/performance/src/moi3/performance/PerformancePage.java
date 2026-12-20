@@ -975,7 +975,7 @@ final class PerformancePage {
             ShiftCue.Stage next=shiftCue.update(rpm,now);
             boolean warning=next!=ShiftCue.Stage.NORMAL;
             boolean red=next==ShiftCue.Stage.RED;
-            int redline=VehicleReadings.displayRedline(oilWarmup);
+            int redline=ShiftRpmSettings.displayRedline(oilWarmup);
             if(next!=shiftStage||redline!=shiftRedline){
                 shiftStage=next;
                 shiftRedline=redline;

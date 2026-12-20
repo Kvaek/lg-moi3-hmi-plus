@@ -61,17 +61,6 @@ final class VehicleReadings {
         return (Math.max(40,Math.min(80,Math.floor(celsius)))-40)/40;
     }
 
-    /** Only the drawn red band moves. Keep a lower theme redline if one is configured. */
-    static double redlineStart(double normal,double oilWarmup){
-        if(!Double.isFinite(oilWarmup)||oilWarmup>=1||normal<=0||normal>=1)return normal;
-        double cold=Math.min(normal,3000.0/RPM_MAX);
-        return cold+(normal-cold)*Math.max(0,oilWarmup);
-    }
-
-    static int displayRedline(double oilWarmup){
-        return (int)Math.round(RPM_MAX*redlineStart((double)RPM_REDLINE/RPM_MAX,oilWarmup));
-    }
-
     private static String fixed(double value,int decimals){return BigDecimal.valueOf(value).setScale(decimals,RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();}
     private static String hundredths(double value){return BigDecimal.valueOf(value).setScale(2,RoundingMode.HALF_UP).toPlainString();}
 

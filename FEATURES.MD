@@ -82,10 +82,10 @@ Eight custom tile groups offer instruments, vehicle information and audio visual
 | Relative boost | The engine service’s relative charging-air-pressure indication, in percent. **Not available on all cars.** |
 | Engine power | The engine service’s output-power indication, in kW. **Not available on all cars.** |
 | Absolute boost | Absolute charging-air pressure reported by the engine service, in the selected factory pressure unit. **Not available on all cars.** |
-| Tachometer | A numerical RPM reading and a red band that follows engine oil temperature. |
+| Tachometer | A numerical RPM reading and an adjustable red band. |
 | Shift light | A progressive RPM bar with adjustable yellow warning and blinking red shift cue. |
 
-**Dynamic redline** moves the tachometer’s red band from 3,000 RPM at 40°C (104°F) or below through 4,750 RPM at 60°C (140°F) to the usual 6,500 RPM at 80°C (176°F). The Shift light marker follows in 250 RPM segments. Missing or stale oil readings restore the normal display. This is a visual guide only. The engine limiter and your yellow and red shift cues stay unchanged.
+**Dynamic redline** uses **Cold redline RPM** and **Display redline RPM** under **System settings → HMI+ → Display & tiles → Shift light**. The cold setting starts at 1,000 RPM and stays at least 50 RPM below the warm setting. Lowering the warm setting also lowers the cold setting if needed. By default, the gauge moves the tachometer’s red band from 3,000 RPM at 40°C (104°F) or below through 4,750 RPM at 60°C (140°F) to the usual 6,500 RPM at 80°C (176°F). The Shift light marker follows in 250 RPM segments. Missing or stale oil readings restore the normal display. This is a visual guide only. The engine limiter and your yellow and red shift cues stay unchanged.
 
 ![Dynamic redline at 40, 60 and 80°C](images/dynamic-redline.png)
 
@@ -94,6 +94,8 @@ Eight custom tile groups offer instruments, vehicle information and audio visual
 #### Shift light
 
 The **Shift light** Performance page combines a progressive RPM bar with a numerical engine-speed reading. At the configured yellow threshold, the tile changes to a yellow warning; at the red threshold, it shows a blinking red **SHIFT** cue.
+
+Set **Display redline RPM** under **System settings → HMI+ → Display & tiles → Shift light**. Choose 3,000–7,950 RPM in 50 RPM steps to match your engine. The default is 6,500 RPM. This controls the tachometer band and the Shift light marker (250 RPM segments). It does not change the engine limiter or shift warnings.
 
 Set **Yellow warning RPM** and **Red shift cue RPM** under **System settings → HMI+ → Display & tiles → Shift light**. Thresholds can be switched **Off** independently; the yellow threshold stays below the red threshold. Changes take effect immediately and are remembered across restarts. No vehicle-specific RPM thresholds are supplied by default, so choose values appropriate to your engine.
 

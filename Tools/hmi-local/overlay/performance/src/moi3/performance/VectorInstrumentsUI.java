@@ -46,8 +46,11 @@ public final class VectorInstrumentsUI extends AbstractInstrumentsUI {
     private int builtSize=-1;
     private int builtIndicatorColor;
     private double oilWarmup=1;
+    private int displayedRedline=-1;
     boolean setOilWarmup(double value){
-        if(oilWarmup==value)return false;
+        int redline=ShiftRpmSettings.displayRedline(value);
+        if(oilWarmup==value&&displayedRedline==redline)return false;
+        displayedRedline=redline;
         oilWarmup=value;
         invalidateStyle();
         return true;

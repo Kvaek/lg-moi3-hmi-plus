@@ -110,7 +110,7 @@ final class ClusterPixelControl {
         StaticImage result=new StaticImage();result.init(p,name,0);result.setUI(new de.vw.mib.widgets.ui.StaticImageUI());return result;
     }
     private boolean enabled(){return shift||ClusterMapSettings.enabled(kind);}
-    private int count(){return shift?ShiftRpmSettings.count():ClusterMapSettings.count(kind);}
+    private int count(){return shift?ShiftRpmSettings.count(kind):ClusterMapSettings.count(kind);}
     private int selected(){return shift?ShiftRpmSettings.selected(kind):ClusterMapSettings.selected(kind);}
     private int adjacent(int direction){return shift?ShiftRpmSettings.adjacent(kind,direction):selected()+direction;}
     private String label(){return shift?ShiftRpmSettings.label(kind):ClusterMapSettings.shortLabel(kind);}
