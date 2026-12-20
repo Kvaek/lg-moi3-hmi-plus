@@ -87,8 +87,12 @@ final class DialStyles {
     }
 
     static VectorDial dial(String gauge,int size,DialFace face){
+        return dial(gauge,size,face,1);
+    }
+
+    static VectorDial dial(String gauge,int size,DialFace face,double oilWarmup){
         ThemeStyle style=style(gauge);
-        return style==null?null:new VectorDial(style,gauge,size,face.replacesOuterRim(),face.insetRim,face.fillColor);
+        return style==null?null:new VectorDial(style,gauge,size,face.replacesOuterRim(),face.insetRim,face.fillColor,oilWarmup);
     }
 
     /** Downward correction of the scale-number text, in pixels: the label font draws high inside its box. */

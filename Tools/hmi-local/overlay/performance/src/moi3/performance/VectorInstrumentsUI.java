@@ -45,6 +45,13 @@ public final class VectorInstrumentsUI extends AbstractInstrumentsUI {
     private long builtRevision=-1;
     private int builtSize=-1;
     private int builtIndicatorColor;
+    private double oilWarmup=1;
+    boolean setOilWarmup(double value){
+        if(oilWarmup==value)return false;
+        oilWarmup=value;
+        invalidateStyle();
+        return true;
+    }
     private PolyLineDrawable line;
     private EllipseDrawable ellipse;
     private OffscreenDrawable faceLayer,scaleTickLayer;
@@ -91,7 +98,7 @@ public final class VectorInstrumentsUI extends AbstractInstrumentsUI {
         DialFace selected=TileThemeSettings.dialFace();
         DialFace face=paintArtwork(g,model,size,alpha)?artworkFace:selected.vectorFill()?selected:DialFace.BLANK;
         if(dial==null||size!=builtSize||revision!=builtRevision||indicatorColor!=builtIndicatorColor||face!=builtFace){
-            dial=DialStyles.dial(gauge,size,face);builtSize=size;builtRevision=revision;faceDirty=true;extrema=null;
+            dial=DialStyles.dial(gauge,size,face,oilWarmup);builtSize=size;builtRevision=revision;faceDirty=true;extrema=null;
             builtIndicatorColor=indicatorColor;
             builtFace=face;
             if(dial==null)return;

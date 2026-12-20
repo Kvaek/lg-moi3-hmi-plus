@@ -34,6 +34,7 @@ final class VectorDial {
 
     private final ThemeStyle style;private final String gauge,cls;private final float scale;
     private final int scaleTickStart;
+    private final double oilWarmup;
 
     static String classOf(String gauge){
         if(gauge.equals("altitude"))return "ring";
@@ -51,7 +52,12 @@ final class VectorDial {
     }
 
     VectorDial(ThemeStyle style,String gauge,float size,boolean hasArtwork,boolean insetRim,int fillColor){
+        this(style,gauge,size,hasArtwork,insetRim,fillColor,1);
+    }
+
+    VectorDial(ThemeStyle style,String gauge,float size,boolean hasArtwork,boolean insetRim,int fillColor,double oilWarmup){
         this.style=style;this.gauge=gauge;this.cls=classOf(gauge);
+        this.oilWarmup="engine_speed".equals(gauge)?oilWarmup:1;
         this.scale=size/(float)style.num(gauge,cls,"design.size",244);
         if(fillColor!=0)disc(face,s("rim.2.radius",127),fillColor);
         else if(!hasArtwork)buildDiscs();

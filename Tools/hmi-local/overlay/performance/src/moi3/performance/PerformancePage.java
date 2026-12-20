@@ -179,8 +179,8 @@ final class PerformancePage {
         if(kind==12)return Arrays.asList("heading");
         if(kind==SIGNAL_SCOPE)return SignalScopePage.demand(TileThemeSettings.scopeSignal(true),TileThemeSettings.scopeSignal(false));
         if(kind==ANALOG_CLOCK||visualizer(kind)||instrumentPage(kind))return Collections.emptyList();
-        if(kind==VehicleReadings.ENGINE_SPEED)return Collections.singletonList("rpm");
-        if(kind==VehicleReadings.SHIFT_LIGHT)return Arrays.asList("rpm","dsi.vehicleSpeed");
+        if(kind==VehicleReadings.ENGINE_SPEED)return Arrays.asList("rpm","oil");
+        if(kind==VehicleReadings.SHIFT_LIGHT)return Arrays.asList("rpm","dsi.vehicleSpeed","oil");
         if(kind>=13)return VehicleReadings.demand(kind);
         return Arrays.asList("power","gearbox","voltage");
     }
@@ -708,7 +708,7 @@ final class PerformancePage {
 
         private java.util.Collection<String> primarySignals(){
             if(kind==2)return MEASURED_TYRES; // Targets, warnings and temperatures are supplementary.
-            if(kind==VehicleReadings.SHIFT_LIGHT)return Collections.singletonList("rpm");
+            if(kind==VehicleReadings.ENGINE_SPEED||kind==VehicleReadings.SHIFT_LIGHT)return Collections.singletonList("rpm");
             if(kind==VehicleReadings.GEAR)return Arrays.asList("gear.current","gear.mode","gear.reverse");
             return signals;
         }
@@ -795,6 +795,7 @@ final class PerformancePage {
         AnalogClockUI clockUI;
         private long lastClockPoll=-1;
         private int lastClockSecond=-1;
+        private double oilWarmup=1;
         ShiftCue shiftCue;
         ShiftCue.Stage shiftStage=ShiftCue.Stage.NORMAL;
         private int shiftBackgroundPhase;
@@ -1089,10 +1090,15 @@ final class PerformancePage {
             if(pictureFrame!=null){pictureFrame.update();return;}
             if(hmiMonitor!=null){hmiMonitor.update();return;}
             if(signalScope!=null)return;
+            // Oil is optional. Read it on the slow tile refresh, even at constant RPM.
+            if(kind==VehicleReadings.ENGINE_SPEED||kind==VehicleReadings.SHIFT_LIGHT)
+                oilWarmup=VehicleReadings.oilWarmup(LiveTileSource.dialFeed);
             if(dial!=null&&dial.getUI() instanceof VectorInstrumentsUI){
+                VectorInstrumentsUI ui=(VectorInstrumentsUI)dial.getUI();
+                if(kind==VehicleReadings.ENGINE_SPEED&&ui.setOilWarmup(oilWarmup))dial.repaint();
                 double[] extrema=VehicleReadings.drivingDial(kind)?VehicleReadings.drivingExtrema(LiveTileSource.dialFeed,kind):
                     GaugeExtrema.fractions(LiveTileSource.dialFeed,ThemeRegistry.gauge(kind));
-                if(((VectorInstrumentsUI)dial.getUI()).setExtrema(extrema[0],extrema[1]))dial.repaint();
+                if(ui.setExtrema(extrema[0],extrema[1]))dial.repaint();
             }
             if(dial!=null&&entrancePending){showDialData(false);return;}
             if(kind==1||kind>=7){updateReadings();if(kind>=7&&kind<13)lastText=null;return;}

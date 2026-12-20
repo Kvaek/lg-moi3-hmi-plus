@@ -48,6 +48,19 @@ final class VehicleReadings {
     private static Double freshNumber(Map<?,?> feed,String id,String unit){
         return "VALID".equals(field(feed,id+".state"))&&unit.equals(field(feed,id+".unit"))?number(feed,id):null;
     }
+    /** Visual ramp only. A held or missing reading must leave the normal RPM display intact. */
+    static double oilWarmup(Map<?,?> feed){
+        String unit=field(feed,"oil.unit");
+        boolean fahrenheit="F".equals(unit)||"enum:1".equals(unit);
+        if(!fahrenheit&&!"C".equals(unit)&&!"enum:0".equals(unit))return 1;
+        Double sample=freshNumber(feed,"oil",unit);
+        if(sample==null)return 1;
+        double celsius=fahrenheit?(sample-32)/1.8:sample;
+        if(celsius < -50 || celsius > 200)return 1;
+        // Whole degrees bound geometry rebuilds as the oil warms up.
+        return (Math.max(40,Math.min(80,Math.floor(celsius)))-40)/40;
+    }
+
     private static String fixed(double value,int decimals){return BigDecimal.valueOf(value).setScale(decimals,RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();}
     private static String hundredths(double value){return BigDecimal.valueOf(value).setScale(2,RoundingMode.HALF_UP).toPlainString();}
 
