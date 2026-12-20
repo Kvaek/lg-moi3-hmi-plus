@@ -125,6 +125,7 @@ final class VectorDial {
         if(n("tick.inner.width",0)>0)for(int i=0;i<=count;i++)tick(face,"tick.inner",start+(end-start)*i/count);
         for(int i=0;i<=count;i++)tick(face,i%every==0?"tick.major":"tick.minor",start+(end-start)*i/count);
         double redline=n("redline.start",1);
+        if("engine_speed".equals(gauge))redline=ShiftRpmSettings.redlineStart(redline,oilWarmup);
         if(redline>=0&&redline<1)arc(face,radius(),start+(end-start)*redline,end,s("redline.width",4),c("redline.color",0xFFFF332A));
     }
     private void buildRingTicks(){

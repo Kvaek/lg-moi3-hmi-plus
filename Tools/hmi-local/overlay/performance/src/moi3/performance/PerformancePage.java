@@ -487,7 +487,8 @@ final class PerformancePage {
             int top=Math.max(118,factoryTextStyles.titleY+factoryTextStyles.titleHeight+34);
             ShiftLightUI bar=new ShiftLightUI(width,barHeight);
             performanceItem.shiftCue=new ShiftCue();
-            performanceItem.shiftRedLabels=new ArrayList<>(2);
+            performanceItem.shiftLabels=new TextArea[VehicleReadings.RPM_MAX/1000+1];
+            performanceItem.shiftLabelColor=factoryTextStyles.value.get_colorForeground();
             performanceItem.shiftPosition=displayPosition;
             performanceItem.shiftTrack=ClusterPixelControl.image("Shift_Tachometer",new Image(),Color.WHITE,left,top+58,width,barHeight);
             performanceItem.shiftTrack.setUI(bar);
@@ -499,10 +500,8 @@ final class PerformancePage {
                 tick.set_alignmentHorizontal(1);
                 tick.set_alignmentVertical(1);
                 tick.set_baselineOffset(0);
-                if(rpm>=VehicleReadings.RPM_REDLINE){
-                    tick.set_colorForeground(Color.RED);
-                    performanceItem.shiftRedLabels.add(tick);
-                }
+                performanceItem.shiftLabels[i]=tick;
+                if(rpm>=VehicleReadings.RPM_REDLINE)tick.set_colorForeground(Color.RED);
                 arrayList.add(tick);
             }
             int center=left+width/2;
@@ -800,7 +799,9 @@ final class PerformancePage {
         ShiftCue.Stage shiftStage=ShiftCue.Stage.NORMAL;
         private int shiftBackgroundPhase;
         TextArea shiftPrompt,shiftUnavailable;
-        List<TextArea> shiftRedLabels;
+        TextArea[] shiftLabels;
+        Color shiftLabelColor;
+        private int shiftRedline=VehicleReadings.RPM_REDLINE;
         int shiftPosition;
         static final Color ON_WARNING_REDLINE=new Color(0xFFFFD1C2);
         StaticImageModel backgroundModel;StaticImage backgroundWidget;
@@ -974,10 +975,16 @@ final class PerformancePage {
             ShiftCue.Stage next=shiftCue.update(rpm,now);
             boolean warning=next!=ShiftCue.Stage.NORMAL;
             boolean red=next==ShiftCue.Stage.RED;
-            if(next!=shiftStage){
+            int redline=ShiftRpmSettings.displayRedline(oilWarmup);
+            if(next!=shiftStage||redline!=shiftRedline){
                 shiftStage=next;
+                shiftRedline=redline;
                 shiftPrompt.set_visible(red);
-                for(TextArea label:shiftRedLabels)label.set_colorForeground(warning?ON_WARNING_REDLINE:Color.RED);
+                Color marker=warning?ON_WARNING_REDLINE:Color.RED;
+                for(int i=0;i<shiftLabels.length;i++)
+                    shiftLabels[i].set_colorForeground(i*1000>=redline?marker:shiftLabelColor);
+                ((ShiftLightUI)shiftTrack.getUI()).setRedline(redline);
+                shiftTrack.repaint();
             }
             int phase=red&&!shiftCue.redBright(now)?ShiftLightTheme.DIM_RED:next.ordinal();
             if(phase!=shiftBackgroundPhase){
