@@ -13,7 +13,7 @@ import java.util.Properties;
 
 /** Live shift thresholds edited by the HMI+ sliders, with the old calibration file as storage. */
 final class ShiftRpmSettings {
-    static final int YELLOW=11, RED=12, HEADING=13, REDLINE=23, COLD=24;
+    static final int YELLOW=11, RED=12, HEADING=13, REDLINE=40, COLD=41;
     private static final int OFF=-1, MAX_RPM=12000, STEP=50, DEFAULT_HYSTERESIS=100;
     private static final String YELLOW_KEY="yellowRpm", RED_KEY="shiftCueRpm", HYSTERESIS_KEY="downwardHysteresisRpm";
     private static final String REDLINE_KEY="displayRedlineRpm";
