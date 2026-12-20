@@ -87,6 +87,10 @@ Eight custom tile groups offer instruments, vehicle information and audio visual
 
 **Dynamic redline** moves the tachometer’s red band from 3,000 RPM at 40°C (104°F) or below through 4,750 RPM at 60°C (140°F) to the usual 6,500 RPM at 80°C (176°F). The Shift light marker follows in 250 RPM segments. Missing or stale oil readings restore the normal display. This is a visual guide only. The engine limiter and your yellow and red shift cues stay unchanged.
 
+![Dynamic redline at 40, 60 and 80°C](images/dynamic-redline.png)
+
+*HMI+ centre display preview rendered at 2,400 RPM. The factory instrument cluster stays unchanged.*
+
 #### Shift light
 
 The **Shift light** Performance page combines a progressive RPM bar with a numerical engine-speed reading. At the configured yellow threshold, the tile changes to a yellow warning; at the red threshold, it shows a blinking red **SHIFT** cue.
