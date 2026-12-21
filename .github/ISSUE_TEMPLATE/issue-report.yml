@@ -16,6 +16,15 @@ body:
           required: true
 
   - type: checkboxes
+    id: report-authorship
+    attributes:
+      label: Report authorship
+      description: Keep your report concise and focused on the relevant details.
+      options:
+        - label: I confirm that I will write this issue report myself and will not submit an AI-generated report.
+          required: true 
+  
+  - type: checkboxes
     id: faq
     attributes:
       label: FAQ confirmation
@@ -76,6 +85,6 @@ body:
     id: issue-description
     attributes:
       label: Exact description of the issue (in English!)
-      description: Explain what happened, in English, what you expected, and the steps needed to reproduce the issue. Include any error messages.
+      description: Explain what happened, in English, what you expected, and the steps needed to reproduce the issue. Include any error messages. Use simple descriptions, DO NOT POST EXTENSIVE AI-GENERATED REPORTS BECAUSE THEY WASTE MY TIME.
     validations:
       required: true
